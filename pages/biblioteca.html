@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Consulte e organize suas leituras no PaperLog."
+    />
+    <title>Biblioteca • PaperLog</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../assets/icons/paperlog_favicon.svg"
+    />
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="biblioteca">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="cabecalho cabecalho-interno">
+      <a class="logo" href="../index.html"
+        ><img src="../assets/icons/PaperLog_Home_Logo.png" alt="" /><span
+          class="logo-texto"
+          >PaperLog</span
+        ></a
+      >
+      <p class="boas-vindas">Sua biblioteca pessoal</p>
+      <p class="descricao-header">
+        Todas as suas leituras reunidas em um só lugar.
+      </p>
+    </header>
+    <nav class="barra-navegacao" aria-label="Navegação principal">
+      <form
+        class="barra-pesquisa"
+        role="search"
+        action="biblioteca.html"
+        method="get"
+      >
+        <label class="texto-acessivel" for="busca-global">Pesquisar obras</label
+        ><span>⌕</span
+        ><input
+          id="busca-global"
+          name="q"
+          type="search"
+          placeholder="Buscar obras ou autores"
+        /><button class="botao-icone" type="submit" aria-label="Pesquisar">
+          ↵
+        </button>
+      </form>
+      <button
+        class="botao-menu"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="links-navegacao"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <div class="links-navegacao" id="links-navegacao">
+        <a href="../index.html">⌂ <span>Início</span></a
+        ><a class="ativo" href="biblioteca.html" aria-current="page"
+          >▤ <span>Biblioteca</span></a
+        >
+      </div>
+    </nav>
+    <main class="pagina-conteudo" id="conteudo">
+      <section class="painel">
+        <p class="sobretitulo">CATÁLOGO PESSOAL</p>
+        <div class="secao-cabecalho">
+          <h1>Minha biblioteca</h1>
+          <span
+            class="contador-obras"
+            id="contador-biblioteca"
+            aria-live="polite"
+            >0 obras</span
+          >
+        </div>
+        <div class="filtros-biblioteca">
+          <div class="campo">
+            <label for="filtro-busca">Pesquisar</label
+            ><input
+              id="filtro-busca"
+              type="search"
+              placeholder="Título ou autor"
+            />
+          </div>
+          <div class="campo">
+            <label for="filtro-status">Status</label
+            ><select id="filtro-status">
+              <option value="todos">Todos</option>
+              <option value="andamento">Em andamento</option>
+              <option value="concluida">Concluídas</option>
+              <option value="planejada">Quero ler</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="filtro-tipo">Categoria</label
+            ><select id="filtro-tipo">
+              <option value="todos">Todas</option>
+              <option>Novel</option>
+              <option>Manhwa</option>
+              <option>Mangá</option>
+              <option>Livro</option>
+            </select>
+          </div>
+        </div>
+        <div
+          class="grade-biblioteca"
+          id="grade-biblioteca"
+          aria-live="polite"
+        ></div>
+        <p class="mensagem-vazia" id="mensagem-vazia" hidden>
+          Nenhuma obra corresponde aos filtros.
+        </p>
+      </section>
+      <section class="painel">
+        <p class="sobretitulo">VISÃO GERAL</p>
+        <h2>Registro das obras</h2>
+        <div class="tabela-responsiva">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Obra</th>
+                <th scope="col">Categoria</th>
+                <th scope="col">Nota</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-obras"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="painel">
+        <p class="sobretitulo">NOVO REGISTRO</p>
+        <h2 class="titulo-formulario">Adicionar uma obra</h2>
+        <p class="texto-introdutorio">
+          Os registros ficam salvos neste navegador.
+        </p>
+        <form id="form-obra" class="formulario-obra">
+          <fieldset>
+            <legend>Informações da obra</legend>
+            <div class="form-grid">
+              <div class="campo campo-largo">
+                <label for="obra-titulo">Título *</label
+                ><input
+                  id="obra-titulo"
+                  name="titulo"
+                  type="text"
+                  maxlength="90"
+                  required
+                  placeholder="Nome da obra"
+                />
+              </div>
+              <div class="campo">
+                <label for="obra-autor">Autor</label
+                ><input
+                  id="obra-autor"
+                  name="autor"
+                  type="text"
+                  maxlength="70"
+                  placeholder="Nome do autor"
+                />
+              </div>
+              <div class="campo">
+                <label for="obra-tipo">Categoria *</label
+                ><select id="obra-tipo" name="tipo" required>
+                  <option value="">Selecione</option>
+                  <option>Novel</option>
+                  <option>Manhwa</option>
+                  <option>Mangá</option>
+                  <option>Livro</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="obra-status">Status *</label
+                ><select id="obra-status" name="status" required>
+                  <option value="">Selecione</option>
+                  <option value="andamento">Em andamento</option>
+                  <option value="concluida">Concluída</option>
+                  <option value="planejada">Quero ler</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="obra-nota">Nota (0 a 10)</label
+                ><input
+                  id="obra-nota"
+                  name="nota"
+                  type="number"
+                  min="0"
+                  max="10"
+                  step="0.5"
+                  value="0"
+                />
+              </div>
+              <div class="campo campo-largo campo-imagem">
+                <label for="obra-imagem">Imagem de capa</label
+                ><input
+                  id="obra-imagem"
+                  name="imagem"
+                  type="file"
+                  accept="image/*"
+                /><small
+                  >Formatos de imagem comuns; até 1,5 MB. Ao editar, selecione
+                  outra imagem para substituí-la.</small
+                >
+                <div id="preview-capa" class="preview-capa" aria-live="polite">
+                  Nenhuma capa selecionada.
+                </div>
+                <label class="opcao-remover-capa"
+                  ><input
+                    id="remover-imagem"
+                    name="remover-imagem"
+                    type="checkbox"
+                  />
+                  Remover a capa atual</label
+                >
+              </div>
+              <div class="campo campo-largo">
+                <label for="obra-resenha">Minha resenha (opcional)</label
+                ><textarea
+                  id="obra-resenha"
+                  name="resenha"
+                  rows="3"
+                  maxlength="600"
+                  placeholder="O que você achou da obra?"
+                ></textarea>
+              </div>
+              <div class="campo campo-largo">
+                <label for="obra-trecho">Trecho favorito (opcional)</label
+                ><textarea
+                  id="obra-trecho"
+                  name="trecho"
+                  rows="2"
+                  maxlength="300"
+                  placeholder="Registre um trecho curto e sua referência."
+                ></textarea>
+              </div>
+              <div class="campo campo-largo">
+                <label for="obra-origem"
+                  >Origem do trecho (capítulo/página)</label
+                ><input
+                  id="obra-origem"
+                  name="origem"
+                  type="text"
+                  maxlength="100"
+                  placeholder="Ex.: capítulo 12"
+                />
+              </div>
+            </div>
+          </fieldset>
+          <button class="botao-principal" type="submit">
+            Adicionar à biblioteca
+          </button>
+          <button
+            class="botao-secundario"
+            type="reset"
+            onclick="
+              document.querySelector('.titulo-formulario').textContent =
+                'Adicionar uma obra';
+              document.querySelector('#feedback-formulario').textContent = '';
+            "
+          >
+            Limpar formulário
+          </button>
+          <p
+            class="feedback-formulario"
+            id="feedback-formulario"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+    </main>
+    <footer class="footer-dashboard footer-simples">
+      <a class="logo logo-pequeno" href="../index.html"
+        ><img src="../assets/icons/PaperLog_Home_Logo.png" alt="" /><span
+          class="logo-texto"
+          >PaperLog</span
+        ></a
+      >
+      <p class="copyright">© 2026 PaperLog. Projeto acadêmico.</p>
+    </footer>
+    <script src="../js/script.js" defer></script>
+  </body>
+</html>

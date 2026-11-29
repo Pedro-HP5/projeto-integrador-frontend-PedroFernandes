@@ -1,24 +1,13 @@
-<!-- 
-  Coisas para fazer no código:
-
-  Alterar a ordem da logo e título do site com a barra de navegação, para que a barra de navegação fique acima da logo e do título.
-  OU  
-  Colocar uma imagem/algo de fundo na área do header, para que ele não fique tão estranho e sem graça.
-
-  PS.: colocar a adição dos arquivos das novas fonts na pasta de assets/fonts na hora de dar commit
-
-  envolver as tags de <img> com a tag de <a> para que a imagem seja clicável e leve para a página da obra, ou para a página de detalhes da obra.
-
--->
-
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Home • PaperLog</title>
-
+    <meta
+      name="description"
+      content="PaperLog: biblioteca pessoal de leituras e opiniões."
+    />
+    <title>Início • PaperLog</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -26,90 +15,84 @@
     />
     <link
       rel="icon"
-      type="image/x-icon"
-      href="assets/icons/favicon.ico"
-      sizes="any"
-    />
-    <link
-      rel="icon"
       type="image/png"
       href="assets/icons/paperlog_favicon.png"
     />
-
-    <link rel="stylesheet" href="css/modern-normalize.css" />
+    <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
-
   <body>
-    <header class="cabecalho" id="site-header">
-      <div class="logo">
-        <img
-          src="assets/icons/PaperLog_Home_Logo.png"
-          alt="Logo do site PaperLog"
-        />
-        <div>
-          <h1>
-            <span style="text-align: center; font-size: 1.5rem">•</span>
-            PaperLog
-          </h1>
-        </div>
-      </div>
-      <p>Bem vindo ao PaperLog!</p>
-      <p id="descricaoHeader">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="cabecalho">
+      <a class="logo" href="index.html"
+        ><img src="assets/icons/PaperLog_Home_Logo.png" alt="" />
+        <h1 class="logo-texto">PaperLog</h1></a
+      >
+      <p class="boas-vindas">Bem-vindo ao PaperLog!</p>
+      <p class="descricao-header">
         Um espaço pessoal para organizar leituras e registrar opiniões sobre
         livros e suas adaptações.
       </p>
     </header>
-
-    <nav class="barra-navegacao" id="nav-principal">
-      <form class="barra-pesquisa" role="search" method="GET">
-        <label for="barra-pesquisa" class="texto-acessivel">
-          Pesquisar obras
-        </label>
-
-        <span aria-hidden="true">🔎</span>
-
-        <input
+    <nav class="barra-navegacao" aria-label="Navegação principal">
+      <form
+        class="barra-pesquisa"
+        role="search"
+        action="pages/biblioteca.html"
+        method="get"
+      >
+        <label class="texto-acessivel" for="busca-global">Pesquisar obras</label
+        ><span aria-hidden="true">⌕</span
+        ><input
+          id="busca-global"
+          name="q"
           type="search"
-          id="barra-pesquisa"
-          placeholder="Buscar obras, autores, tags..."
-        />
+          placeholder="Buscar obras ou autores..."
+        /><button class="botao-icone" type="submit" aria-label="Pesquisar">
+          ↵
+        </button>
       </form>
-
-      <div class="links-navegacao">
-        <a href="index.html">
-          <span aria-hidden="true">🏠</span>
-          Início
-        </a>
-
-        <a href="/pages/bookPage.html">
-          <span aria-hidden="true">📚</span>
-          Biblioteca
-        </a>
-
-        <a href="/pages/pesquisar.html">
-          <span aria-hidden="true">🔎</span>
-          Pesquisar
-        </a>
-
-        <a href="/pages/foruns.html">
-          <span aria-hidden="true">💬</span>
-          Fóruns
-        </a>
+      <button
+        class="botao-menu"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="links-navegacao"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <div class="links-navegacao" id="links-navegacao">
+        <a class="ativo" href="index.html" aria-current="page"
+          >⌂ <span>Início</span></a
+        ><a href="pages/biblioteca.html">▤ <span>Biblioteca</span></a>
+        <div class="nav-dropdown">
+          <button class="dropdown-toggle" type="button" aria-expanded="false">
+            ✦ <span>Explorar</span>
+          </button>
+          <div class="dropdown-conteudo">
+            <a href="#obras-recentes">Obras recentes</a
+            ><a href="#painel-pessoal">Meu espaço literário</a
+            ><a href="#avaliacoes">Avaliações recentes</a>
+          </div>
+        </div>
       </div>
     </nav>
-
-    <main class="dashboard">
-
-      <!-- COLUNA PRINCIPAL (ESQUERDA) -->
+    <main class="dashboard" id="conteudo">
       <div class="coluna-principal">
-
-        <section class="trilha-sonora">
-          <h2>Trilha Sonora</h2>
-          <p>Uma música para acompanhar suas leituras.</p>
-          <!-- Justificativa: preload="none" garante que o arquivo de áudio não consuma a franquia de dados do usuário antes que ele decida dar o play. -->
-          <audio controls preload="none">
+        <section class="trilha-sonora painel">
+          <div class="secao-cabecalho">
+            <div>
+              <p class="sobretitulo">AMBIENTE DE LEITURA</p>
+              <h2>Trilha sonora</h2>
+            </div>
+            <span>✦</span>
+          </div>
+          <p>Uma música tranquila para acompanhar suas leituras.</p>
+          <!-- preload none evita baixar o áudio antes da reprodução escolhida pelo usuário. --><audio
+            controls
+            preload="none"
+          >
             <source
               src="assets/audio/alex-morgan-coffee-shop-peaceful-afternoon-calm-573880.mp3"
               type="audio/mpeg"
@@ -118,120 +101,180 @@
               src="assets/audio/alex-morgan-coffee-shop-peaceful-afternoon-calm-573880.wav"
               type="audio/wav"
             />
-            <p>
-              Seu navegador não suporta o elemento de áudio.
-              <a
-                href="assets/audio/alex-morgan-coffee-shop-peaceful-afternoon-calm-573880.mp3"
-                >Baixe o arquivo de áudio</a
-              >.
-            </p>
+            Seu navegador não oferece suporte ao áudio.
           </audio>
         </section>
-
-        <section class="obras-recentes">
-          <h2>Obras Recentes</h2>
-
-          <div class="lista-obras">
-            <article class="card-obra">
-              <img
-                src="assets/images/ORV_Cover.jpg"
-                alt="Capa da obra Omniscient Reader's Viewpoint"
-              />
-
-              <h3>Omniscient Reader's Viewpoint</h3>
+        <section class="obras-recentes painel" id="obras-recentes">
+          <div class="secao-cabecalho">
+            <div>
+              <p class="sobretitulo">ADICIONADAS À BIBLIOTECA</p>
+              <h2>Obras recentes</h2>
+            </div>
+            <a class="link-discreto" href="pages/biblioteca.html"
+              >Ver biblioteca →</a
+            >
+          </div>
+          <div class="carrossel-controles">
+            <button
+              class="botao-redondo"
+              type="button"
+              data-carousel="prev"
+              aria-label="Obras anteriores"
+            >
+              ‹
+            </button>
+            <div
+              class="lista-obras"
+              id="carrossel-obras"
+              aria-label="Obras recentes"
+            ></div>
+            <button
+              class="botao-redondo"
+              type="button"
+              data-carousel="next"
+              aria-label="Próximas obras"
+            >
+              ›
+            </button>
+          </div>
+          <p class="dica-carrossel">Selecione uma capa para destacar a obra.</p>
+        </section>
+        <section class="menu-central painel" id="painel-pessoal">
+          <div class="secao-cabecalho">
+            <div>
+              <p class="sobretitulo">SEU CANTO DE LEITURA</p>
+              <h2>Meu espaço literário</h2>
+            </div>
+            <span>✧</span>
+          </div>
+          <p class="texto-introdutorio">
+            Um pequeno panorama da sua biblioteca e das histórias que mais
+            marcaram suas leituras.
+          </p>
+          <div class="resumo-biblioteca" aria-live="polite">
+            <article class="estatistica">
+              <span class="estatistica-icone">▤</span
+              ><strong id="total-obras">0</strong><span>Obras cadastradas</span>
             </article>
-
-            <article class="card-obra">
-              <img
-                src="assets/images/SSSCSH_Cover.jpg"
-                alt="Capa da obra SSS Class Suicidal Hunter"
-              />
-
-              <h3>SSS Class Suicidal Hunter</h3>
+            <article class="estatistica">
+              <span class="estatistica-icone">✧</span
+              ><strong id="obras-concluidas">0</strong><span>Concluídas</span>
             </article>
-
-            <article class="card-obra">
-              <img
-                src="assets/images/LOTM_Cover.jpg"
-                alt="Capa da obra Lord of the Mysteries"
-              />
-
-              <h3>Lord of the Mysteries</h3>
+            <article class="estatistica">
+              <span class="estatistica-icone">◷</span
+              ><strong id="obras-andamento">0</strong><span>Em andamento</span>
+            </article>
+          </div>
+          <div class="destaques-pessoais">
+            <article class="destaque-pessoal">
+              <h3>✦ Resenha favorita</h3>
+              <div
+                id="resenha-favorita"
+                class="resenha-favorita"
+                aria-live="polite"
+              ></div>
+            </article>
+            <article class="destaque-pessoal">
+              <h3>❝ Trecho favorito</h3>
+              <blockquote
+                id="trecho-favorito"
+                class="trecho-favorito"
+                aria-live="polite"
+              ></blockquote>
             </article>
           </div>
         </section>
-
-        <section class="menu-central">
-          <h2>Menu Central</h2>
-
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat
-            officia modi doloremque quaerat rerum natus, consequatur laborum aut
-            cumque nisi, assumenda, eaque similique nulla maxime laboriosam at
-            quasi dolorum repudiandae.
+        <section class="painel secao-grafico" aria-labelledby="titulo-grafico">
+          <p class="sobretitulo">VISÃO DA COLEÇÃO</p>
+          <h2 id="titulo-grafico">Distribuição das avaliações</h2>
+          <p class="texto-introdutorio">
+            Uma representação ilustrativa das notas registradas na biblioteca.
           </p>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat
-            officia modi doloremque quaerat rerum natus, consequatur laborum aut
-            cumque nisi, assumenda, eaque similique nulla maxime laboriosam at
-            quasi dolorum repudiandae.
-          </p>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat
-            officia modi doloremque quaerat rerum natus, consequatur laborum aut
-            cumque nisi, assumenda, eaque similique nulla maxime laboriosam at
-            quasi dolorum repudiandae.
-          </p>
+          <svg
+            class="grafico-avaliacoes"
+            viewBox="0 0 520 190"
+            role="img"
+            aria-label="Distribuição dinâmica das notas"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <title>Distribuição de avaliações</title>
+            <desc>Quantidade de obras por faixa de nota.</desc>
+          </svg>
         </section>
-
       </div>
-
-      <!-- COLUNA LATERAL (DIREITA) -->
       <aside class="coluna-lateral-direita">
-
-        <div class="bloco-sidebar">
+        <section class="bloco-sidebar painel">
+          <p class="sobretitulo">DIÁRIO DO PROJETO</p>
           <h2>Últimas atualizações</h2>
-          <p>versão 0.1</p>
-          <p><small>adicionado não sei o que</small></p> <!-- remover dps -->
-        </div>
-
-        <div class="bloco-sidebar">
-          <h2>Faça parte da comunidade!</h2>
-          <a class="botao-sidebar"
-            href="index.html"
+          <ol class="lista-atualizacoes">
+            <li>
+              <strong>Versão inicial</strong
+              ><span>Estrutura da biblioteca e páginas de obras.</span>
+            </li>
+            <li>
+              <strong>Organização visual</strong
+              ><span>Identidade dourada e layout responsivo.</span>
+            </li>
+            <li>
+              <strong>Interatividade</strong
+              ><span>Pesquisa, filtros e dados locais.</span>
+            </li>
+          </ol>
+        </section>
+        <section class="bloco-sidebar painel" id="avaliacoes">
+          <p class="sobretitulo">NOTAS PESSOAIS</p>
+          <h2>Avaliações recentes</h2>
+          <div id="avaliacoes-recentes" class="avaliacoes-recentes"></div>
+        </section>
+        <section class="bloco-sidebar painel">
+          <p class="sobretitulo">PROJETO</p>
+          <h2>Conheça o PaperLog</h2>
+          <p>
+            Um projeto pessoal para guardar registros de leitura, avaliações e
+            lembranças literárias.
+          </p>
+          <ul class="lista-recursos">
+            <li>Organizar leituras e acompanhar seu status.</li>
+            <li>Registrar notas e resenhas pessoais.</li>
+            <li>Guardar trechos marcantes de cada obra.</li>
+          </ul>
+          <a
+            class="link-discreto link-github"
+            href="https://github.com/Pedro-HP5/projeto-integrador-frontend-PedroFernandes"
             target="_blank"
             rel="noopener noreferrer"
-            >Discord
-          </a>
-        </div>
-
-        <div class="bloco-sidebar">
-          <h2 style="text-align: center;">Carrossel Lateral</h2>
-          <div class="conteudo-lateral">
-            <img src="assets/images/SSSCSH_Cover.jpg" alt="teste de imagem" />
-
-            <img src="assets/images/ORV_Cover.jpg" alt="teste de imagem" />
-
-            <img src="assets/images/LOTM_Cover.jpg" alt="teste de imagem" />
-          </div>
-        </div>
-
+            >Repositório no GitHub ↗</a
+          >
+        </section>
       </aside>
-
     </main>
-
-    <footer>
-      <nav class="nav-footer">
-        <a href="" target="_blank" rel="noopener noreferrer">Sobre Nós</a>
-        <a href="" target="_blank" rel="noopener noreferrer">Copyright</a>
-        <a
-          href="https://www.goodreads.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Explorar o Goodreads</a
+    <footer class="footer-dashboard">
+      <div class="footer-identidade">
+        <a class="logo logo-pequeno" href="index.html"
+          ><img src="assets/icons/PaperLog_Home_Logo.png" alt="" /><span
+            class="logo-texto"
+            >PaperLog</span
+          ></a
         >
-        <!--Link para o goodreads apenas por questão de testes.-->
-      </nav>
+        <p>Uma biblioteca pessoal de leituras e opiniões.</p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/Pedro-HP5/projeto-integrador-frontend-PedroFernandes"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
+      </div>
+      <section class="footer-sobre">
+        <h2>Sobre o projeto</h2>
+        <p>
+          O PaperLog é um espaço pessoal para organizar obras lidas, acompanhar
+          leituras e registrar opiniões sobre livros e suas adaptações.
+        </p>
+      </section>
+      <p class="copyright">© 2026 PaperLog. Projeto acadêmico.</p>
     </footer>
+    <script src="js/script.js" defer></script>
   </body>
 </html>
