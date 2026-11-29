@@ -1,23 +1,49 @@
 :root {
-    /* Fundos */
-    --cor-fundo: #130D09;
-    --cor-painel: #1E150E;
-    --cor-superficie: #271E19;
+  --cor-fundo: #130d09;
+  --cor-painel: #1e150e;
+  --cor-superficie: #271e19;
+  --cor-dourado: #c6a15b;
+  --cor-dourado-claro: #e2c98f;
+  --cor-cafe: #bc774b;
+  --cor-verde: #689885;
+  --cor-texto: #eee2d0;
+  --cor-texto-secundario: #b8aa98;
+  --cor-borda: #493829;
+  --sombra: 0 12px 30px rgba(0, 0, 0, 0.22);
+  --raio: 12px;
+  --font-logo: "Cinzel Decorative", "Times New Roman", serif;
+  --font-titulos: "Cinzel", Georgia, serif;
+  --font-textos: "Lato", Arial, sans-serif;
+}
 
-    /* Cores de destaque */
-    --cor-dourado: #C6A15B;
-    --cor-cafe: #BC774B;
-    --cor-verde: #689885;
-    --cor-destaque-escuro: #32231A;
-
-    /* Textos */
-    --cor-texto: #EEE2D0;
-    --cor-texto-secundario: #A89D8E;
-    
-    --font-logo: "CinzelDecorative-Regular", serif;
-    --font-titulos: "Cinzel-Regular", serif;
-    --font-textos: "Lato-Regular", sans-serif;
-
-    /* Bordas */
-    --cor-borda: #3A2D24;
+/* Fontes locais do projeto: não dependem de conexão com a internet. */
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/cinzel/Cinzel-VariableFont_wght.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("../assets/fonts/cinzel_decorative/CinzelDecorative-Regular.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/fonts/lato/Lato-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../assets/fonts/lato/Lato-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
 }
