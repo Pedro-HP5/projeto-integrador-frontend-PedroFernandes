@@ -85,7 +85,7 @@ PaperLog/
 └── README.md
 ```
 
-*Observação: os nomes dos arquivos de áudio foram abreviados nesta representação. As pastas de fontes e páginas individuais também contêm arquivos internos que não foram detalhados para manter a árvore mais legível.*
+*Observação: As pastas de fontes contêm arquivos internos que não foram detalhados para manter a árvore mais legível.*
 
 ## Como executar o projeto
 
